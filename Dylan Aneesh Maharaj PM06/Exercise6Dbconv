@@ -1,0 +1,21 @@
+import pandas as pd
+import sqlite3
+
+# Load CSV
+df = pd.read_csv("Sample - Superstore.csv", encoding="windows-1252")
+
+# Connect to a new SQLite database (file will be created if it doesn't exist)
+conn = sqlite3.connect("superstore.db")
+
+# Write the data to a new SQL table
+df.to_sql("Sample_Superstore", conn, if_exists="replace", index=False)
+
+# Confirm
+print("✅ Data loaded successfully into SQLite database")
+
+# Example query
+query = "SELECT Region, SUM(Sales) AS Total_Sales FROM Sample_Superstore GROUP BY Region"
+result = pd.read_sql_query(query, conn)
+print(result)
+
+conn.close()

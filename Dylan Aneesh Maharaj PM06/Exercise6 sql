@@ -1,0 +1,16 @@
+SELECT 
+    `Product Name`,
+    SUM(Sales) AS Total_Sales
+FROM `Sample_Superstore`
+GROUP BY `Product Name`
+ORDER BY Total_Sales DESC
+LIMIT 5;
+
+
+SELECT 
+    Region,
+    SUM(Profit) AS Total_Profit
+FROM `Sample_Superstore`
+GROUP BY Region
+ORDER BY Total_Profit DESC;
+
